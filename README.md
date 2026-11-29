@@ -11,7 +11,7 @@ Website for the BarberPlug barbershop: public site in Bulgarian and English, plu
 
 ## Local development
 
-Needs Java 21, Node 24 (at least 22.22) and Docker.
+Needs Java 21, Node 26 and Docker.
 
 ```sh
 docker compose up -d            # Postgres + LocalStack
