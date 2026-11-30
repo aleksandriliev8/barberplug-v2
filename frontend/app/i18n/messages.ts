@@ -17,7 +17,14 @@ type Messages = {
   switchLanguage: string;
   languageName: Record<Locale, string>;
   sections: Record<SectionId, string>;
-  home: { title: string; headline: string; subline: string; learnMore: string };
+  home: { headline: string; subline: string; learnMore: string };
+  /** Search results and share previews. TODO-CONTENT: descriptions need the shop's real wording. */
+  seo: {
+    homeTitle: (city: string) => string;
+    /** About 150 characters each: what Google shows under the result. */
+    descriptions: Record<"home" | SectionId, string>;
+    ogImageAlt: string;
+  };
   pages: Record<SectionId, { lead: string }>;
   footer: {
     address: string;
@@ -105,10 +112,21 @@ const en: Messages = {
     help: "Help",
   },
   home: {
-    title: "BarberPlug barbershop",
     headline: "Sharp cuts. No compromise.", // TODO-CONTENT
     subline: "Classic and modern haircuts and beard work.", // TODO-CONTENT
     learnMore: "Learn more",
+  },
+  seo: {
+    homeTitle: (city) => `BarberPlug – barbershop in ${city}`,
+    descriptions: {
+      home: "BarberPlug is a barbershop for classic and modern haircuts, skin fades and beard trims. Book your appointment online in a minute.",
+      learnMore: "Meet BarberPlug: the story of the shop, the barbers behind the chair and the care that goes into every haircut and beard trim.",
+      shop: "Grooming products from BarberPlug are coming soon. Until then, book a haircut or beard trim online and ask us what we use.",
+      gallery: "See recent haircuts, skin fades and beard work from BarberPlug. Real photos from the shop, updated by our barbers.",
+      location: "Find BarberPlug: address, directions in Google Maps and opening hours, including holidays and other special days.",
+      help: "Questions for BarberPlug? Call us or send a message through the form, and we will reply by email as soon as we can.",
+    },
+    ogImageAlt: "BarberPlug barbershop",
   },
   pages: {
     learnMore: { lead: "The story of the shop and the people behind the chair." }, // TODO-CONTENT
@@ -214,10 +232,21 @@ const bg: Messages = {
     help: "Помощ",
   },
   home: {
-    title: "Бръснарница BarberPlug",
     headline: "Прецизно подстригване. Без компромиси.", // TODO-CONTENT
     subline: "Класически и модерни прически и оформяне на брада.", // TODO-CONTENT
     learnMore: "Научи повече",
+  },
+  seo: {
+    homeTitle: (city) => `BarberPlug – бръснарница в ${city}`,
+    descriptions: {
+      home: "BarberPlug е бръснарница за класически и модерни прически, фейд и оформяне на брада. Запазете час онлайн за минута.",
+      learnMore: "Запознайте се с BarberPlug: историята на бръснарницата, бръснарите зад стола и грижата за всяко подстригване.",
+      shop: "Продуктите за грижа от BarberPlug идват скоро. Дотогава запазете час за подстригване или брада и ни попитайте какво ползваме.",
+      gallery: "Вижте последната ни работа: прически, фейд и оформяне на брада. Истински снимки от бръснарницата BarberPlug.",
+      location: "Как да намерите BarberPlug: адрес, упътване в Google Maps и работно време, включително празници и специални дни.",
+      help: "Въпрос към BarberPlug? Обадете ни се или ни пишете през формата и ще ви отговорим по имейл възможно най-скоро.",
+    },
+    ogImageAlt: "Бръснарница BarberPlug",
   },
   pages: {
     learnMore: { lead: "Историята на бръснарницата и хората зад стола." }, // TODO-CONTENT

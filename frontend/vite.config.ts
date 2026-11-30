@@ -2,8 +2,14 @@ import { reactRouter } from "@react-router/dev/vite";
 import tailwindcss from "@tailwindcss/vite";
 import { defineConfig } from "vite";
 
+import { resolveSiteUrl } from "./site-url.ts";
+
 export default defineConfig({
   plugins: [tailwindcss(), reactRouter()],
+  define: {
+    // The public site's address, fixed at build time (see site-url.ts).
+    __SITE_URL__: JSON.stringify(resolveSiteUrl()),
+  },
   resolve: {
     tsconfigPaths: true,
   },

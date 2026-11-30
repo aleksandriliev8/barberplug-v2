@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 import { Link } from "react-router";
 
 import { BookNowLink } from "~/components/book-now-link";
-import { SHOP } from "~/config/shop";
+import { shopAddress } from "~/config/shop";
 import { captionFor, listGallery, type GalleryImage } from "~/gallery/gallery-api";
 import { summarizeWeek } from "~/hours/format";
 import { useOpeningHours } from "~/hours/use-opening-hours";
@@ -82,7 +82,7 @@ export function VisitBlock() {
           {t.homeBlocks.visitTitle}
         </h2>
         <div>
-          <address className="not-italic">{SHOP.address[locale]}</address>
+          <address className="not-italic">{shopAddress(locale)}</address>
           {state.status === "ready" && (
             <p className="mt-2 text-fg-muted">{summarizeWeek(state.hours.weekly, locale)}</p>
           )}
