@@ -1,0 +1,3 @@
+# Only the backend ships as a container image
+
+The backend is the only part we package as a container image (`backend/Dockerfile`), because it is the only long-running program we write. The frontend is static files served by S3 + CloudFront (ADR-0004), Postgres runs as RDS, and S3/SES are AWS services; LocalStack and the Postgres container exist only for local development. CI builds the image on every push now, so Docker problems surface early; pushing it to ECR and deploying it to ECS Fargate (ADR-0002) come in Stage 8, when the AWS account and Terraform exist. An nginx image for the frontend was rejected: it would pay for a server that only hands out files.

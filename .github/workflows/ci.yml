@@ -30,6 +30,14 @@ jobs:
       # GitHub's Ubuntu runners have Docker, so the Testcontainers tests run here.
       - run: ./mvnw -B -ntp verify
 
+  backend-image:
+    name: Backend image (docker build)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      # Build only. Pushing to ECR and deploying come in Stage 8 (ADR-0009).
+      - run: docker build --tag barberplug-backend:${{ github.sha }} backend
+
   frontend:
     name: Frontend (typecheck + tests + build)
     runs-on: ubuntu-latest
