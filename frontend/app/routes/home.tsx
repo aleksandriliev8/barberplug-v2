@@ -3,13 +3,13 @@ import { Link } from "react-router";
 import { BookNowLink } from "~/components/book-now-link";
 import { useEditableText } from "~/content/use-editable-text";
 import { BookBlock, GalleryTeaser, VisitBlock } from "~/home/home-blocks";
-import { homeMeta } from "~/i18n/meta";
+import { pageMeta } from "~/i18n/meta";
 import { useLocale, useMessages } from "~/i18n/use-locale";
 
 import type { Route } from "./+types/home";
 
 export function meta({ params }: Route.MetaArgs) {
-  return homeMeta(params.lang);
+  return pageMeta("home", params.lang);
 }
 
 export default function Home() {

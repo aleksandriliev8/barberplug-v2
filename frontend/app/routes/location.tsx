@@ -1,15 +1,15 @@
 import { ArrowUpRight } from "lucide-react";
 
 import { SectionPage } from "~/components/section-page";
-import { SHOP } from "~/config/shop";
+import { SHOP, shopAddress } from "~/config/shop";
 import { OpeningHoursPanel } from "~/hours/opening-hours-panel";
-import { sectionMeta } from "~/i18n/meta";
+import { pageMeta } from "~/i18n/meta";
 import { useLocale, useMessages } from "~/i18n/use-locale";
 
 import type { Route } from "./+types/location";
 
 export function meta({ params }: Route.MetaArgs) {
-  return sectionMeta("location", params.lang);
+  return pageMeta("location", params.lang);
 }
 
 export default function Page() {
@@ -23,7 +23,7 @@ export default function Page() {
           <h2 id="address-title" className="type-heading text-h2">
             {t.location.addressTitle}
           </h2>
-          <address className="mt-8 not-italic">{SHOP.address[locale]}</address>
+          <address className="mt-8 not-italic">{shopAddress(locale)}</address>
           <a
             href={SHOP.mapsUrl}
             target="_blank"

@@ -1,12 +1,12 @@
 import { SectionPage } from "~/components/section-page";
 import { paragraphs } from "~/content/editable-texts";
 import { useEditableText } from "~/content/use-editable-text";
-import { sectionMeta } from "~/i18n/meta";
+import { pageMeta } from "~/i18n/meta";
 
 import type { Route } from "./+types/learn-more";
 
 export function meta({ params }: Route.MetaArgs) {
-  return sectionMeta("learnMore", params.lang);
+  return pageMeta("learnMore", params.lang);
 }
 
 export default function Page() {

@@ -1,13 +1,13 @@
 import { SectionPage } from "~/components/section-page";
 import { SHOP } from "~/config/shop";
 import { ContactForm } from "~/contact/contact-form";
-import { sectionMeta } from "~/i18n/meta";
+import { pageMeta } from "~/i18n/meta";
 import { useMessages } from "~/i18n/use-locale";
 
 import type { Route } from "./+types/help";
 
 export function meta({ params }: Route.MetaArgs) {
-  return sectionMeta("help", params.lang);
+  return pageMeta("help", params.lang);
 }
 
 export default function Page() {

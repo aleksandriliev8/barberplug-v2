@@ -1,4 +1,4 @@
-import { SHOP } from "~/config/shop";
+import { SHOP, shopAddress } from "~/config/shop";
 import { summarizeWeek } from "~/hours/format";
 import { useOpeningHours } from "~/hours/use-opening-hours";
 import { useLocale, useMessages } from "~/i18n/use-locale";
@@ -36,7 +36,7 @@ export function SiteFooter() {
         <dl className="grid gap-6 text-small md:col-span-1 lg:col-span-2 lg:grid-cols-3">
           <div>
             <dt className="type-label mb-2 text-fg-muted">{t.footer.address}</dt>
-            <dd>{SHOP.address[locale]}</dd>
+            <dd>{shopAddress(locale)}</dd>
           </div>
           <FooterHours />
           <div>
