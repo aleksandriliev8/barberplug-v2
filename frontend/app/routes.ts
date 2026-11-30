@@ -12,6 +12,7 @@ export default [
     index("routes/admin/index.tsx"),
     route("gallery", "routes/admin/gallery.tsx"),
     route("texts", "routes/admin/texts.tsx"),
+    route("hours", "routes/admin/hours.tsx"),
     route("password", "routes/admin/password.tsx"),
   ]),
 

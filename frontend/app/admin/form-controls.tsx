@@ -1,5 +1,12 @@
 import { Eye, EyeOff, Loader2 } from "lucide-react";
-import { forwardRef, useId, useState, type InputHTMLAttributes, type ReactNode } from "react";
+import {
+  forwardRef,
+  useId,
+  useState,
+  type InputHTMLAttributes,
+  type ReactNode,
+  type TextareaHTMLAttributes,
+} from "react";
 
 import { ADMIN } from "./messages";
 
@@ -38,6 +45,34 @@ export const TextField = forwardRef<HTMLInputElement, FieldProps>(function TextF
     </div>
   );
 });
+
+type AreaProps = Omit<TextareaHTMLAttributes<HTMLTextAreaElement>, "id"> & {
+  label: string;
+  error?: string;
+  hint?: string;
+};
+
+/** Multi-line version of TextField, same label/hint/error layout. */
+export function TextAreaField({ label, error, hint, className = "", ...area }: AreaProps) {
+  const id = useId();
+  const describedBy = [hint && `${id}-hint`, error && `${id}-error`].filter(Boolean).join(" ") || undefined;
+
+  return (
+    <div className={className}>
+      <label htmlFor={id} className="mb-2 block text-small font-medium text-fg">
+        {label}
+      </label>
+      <textarea
+        id={id}
+        aria-invalid={error ? true : undefined}
+        aria-describedby={describedBy}
+        className={`${inputClass} border-border py-2 leading-relaxed`}
+        {...area}
+      />
+      <FieldMessages id={id} hint={hint} error={error} />
+    </div>
+  );
+}
 
 /** Password input with a show/hide toggle. */
 export const PasswordField = forwardRef<HTMLInputElement, FieldProps>(function PasswordField(

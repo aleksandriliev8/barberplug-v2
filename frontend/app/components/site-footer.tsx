@@ -1,8 +1,25 @@
 import { SHOP } from "~/config/shop";
+import { summarizeWeek } from "~/hours/format";
+import { useOpeningHours } from "~/hours/use-opening-hours";
 import { useLocale, useMessages } from "~/i18n/use-locale";
 
 import { LanguageSwitcher } from "./language-switcher";
 import { Logo } from "./logo";
+
+/** Weekly summary from the API. Hidden while loading or if loading fails; the Location page has the details. */
+function FooterHours() {
+  const locale = useLocale();
+  const t = useMessages();
+  const { state } = useOpeningHours();
+
+  if (state.status !== "ready") return null;
+  return (
+    <div>
+      <dt className="type-label mb-2 text-fg-muted">{t.footer.hours}</dt>
+      <dd>{summarizeWeek(state.hours.weekly, locale)}</dd>
+    </div>
+  );
+}
 
 export function SiteFooter() {
   const locale = useLocale();
@@ -21,10 +38,7 @@ export function SiteFooter() {
             <dt className="type-label mb-2 text-fg-muted">{t.footer.address}</dt>
             <dd>{SHOP.address[locale]}</dd>
           </div>
-          <div>
-            <dt className="type-label mb-2 text-fg-muted">{t.footer.hours}</dt>
-            <dd>{SHOP.hoursSummary[locale]}</dd>
-          </div>
+          <FooterHours />
           <div>
             <dt className="type-label mb-2 text-fg-muted">{t.footer.phone}</dt>
             <dd>

@@ -2,9 +2,9 @@ import type { Locale } from "./locales";
 import type { SectionId } from "./sections";
 
 /**
- * Fixed UI wording (navigation, buttons, labels). Page texts the Owner edits are
- * Editable Texts and come from the API (stage 5); the page copy here is a stand-in
- * until then. TODO-CONTENT marks wording that needs the shop's real text.
+ * Fixed UI wording (navigation, buttons, labels). Some entries (home headline/subline, page
+ * leads, story) are also the default wording of Editable Texts: the Owner can replace them
+ * (see content/editable-texts.ts). TODO-CONTENT marks wording that needs the shop's real text.
  */
 type Messages = {
   siteName: string;
@@ -25,6 +25,22 @@ type Messages = {
     phone: string;
     followUs: string;
     rights: string;
+  };
+  /** Default wording of the Learn More story (an Editable Text). Paragraphs are separated by a blank line. */
+  story: { title: string; body: string };
+  openingHours: {
+    title: string;
+    loading: string;
+    error: string;
+    retry: string;
+    /** In a table row: "Closed". */
+    closed: string;
+    /** Inside the footer summary: "Sun closed". */
+    closedShort: string;
+    specialDays: string;
+    /** Monday first. */
+    dayShort: string[];
+    dayLong: string[];
   };
   notFound: { title: string; body: string; backHome: string };
   gallery: {
@@ -94,6 +110,23 @@ const en: Messages = {
     counter: (position, total) => `${position} of ${total}`,
     altFallback: "Haircut by BarberPlug",
   },
+  story: {
+    title: "Our story", // TODO-CONTENT
+    body:
+      "BarberPlug started with one chair and a simple idea: every cut should be done properly, without rushing.\n\n" +
+      "Today the team works with the same care, whether it is a classic cut, a skin fade or a beard trim.", // TODO-CONTENT
+  },
+  openingHours: {
+    title: "Opening hours",
+    loading: "Loading opening hours…",
+    error: "The opening hours could not be loaded.",
+    retry: "Try again",
+    closed: "Closed",
+    closedShort: "closed",
+    specialDays: "Special days",
+    dayShort: ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"],
+    dayLong: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+  },
   notFound: {
     title: "Page not found",
     body: "The page you are looking for does not exist or has moved.",
@@ -154,6 +187,23 @@ const bg: Messages = {
     next: "Следваща снимка",
     counter: (position, total) => `${position} от ${total}`,
     altFallback: "Подстригване в BarberPlug",
+  },
+  story: {
+    title: "Нашата история", // TODO-CONTENT
+    body:
+      "BarberPlug започна с един стол и една проста идея: всяко подстригване да е направено както трябва, без бързане.\n\n" +
+      "Днес екипът работи със същото внимание – независимо дали е класическа прическа, фейд или оформяне на брада.", // TODO-CONTENT
+  },
+  openingHours: {
+    title: "Работно време",
+    loading: "Зареждане на работното време…",
+    error: "Работното време не можа да се зареди.",
+    retry: "Опитай отново",
+    closed: "Почивен ден",
+    closedShort: "почивен ден",
+    specialDays: "Специални дни",
+    dayShort: ["Пон", "Вт", "Ср", "Чет", "Пет", "Съб", "Нед"],
+    dayLong: ["Понеделник", "Вторник", "Сряда", "Четвъртък", "Петък", "Събота", "Неделя"],
   },
   notFound: {
     title: "Страницата не е намерена",
