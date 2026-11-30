@@ -47,6 +47,7 @@ services:
       # Inside Compose, services reach each other by service name, not localhost.
       DB_URL: jdbc:postgresql://postgres:5432/barberplug
       STORAGE_ENDPOINT: http://localstack:4566
+      SES_ENDPOINT: http://localstack:4566
       # The browser loads images, so this stays the host address.
       STORAGE_PUBLIC_BASE_URL: http://localhost:4566/barberplug-gallery
     ports:

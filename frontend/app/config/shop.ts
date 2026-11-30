@@ -12,6 +12,8 @@ export const SHOP = {
     bg: "ул. „Примерна“ 1, София", // TODO-CONTENT
     en: "1 Primerna St, Sofia", // TODO-CONTENT
   },
+  /** A link, not an embedded map: no third-party scripts or cookies on the site. */
+  mapsUrl: "https://www.google.com/maps/search/?api=1&query=Sofia", // TODO-CONTENT: the shop's Google Maps link
   socials: [
     { name: "Instagram", url: "https://www.instagram.com/" }, // TODO-CONTENT
   ],

@@ -71,6 +71,11 @@
             <groupId>software.amazon.awssdk</groupId>
             <artifactId>s3</artifactId>
         </dependency>
+        <!-- Contact Messages are emailed to the shop through SES (ADR-0007). -->
+        <dependency>
+            <groupId>software.amazon.awssdk</groupId>
+            <artifactId>ses</artifactId>
+        </dependency>
         <dependency>
             <!-- WebP encoder/decoder with bundled native libwebp. -->
             <groupId>com.github.usefulness</groupId>

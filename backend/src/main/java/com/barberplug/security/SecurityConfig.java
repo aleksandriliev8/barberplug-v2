@@ -45,6 +45,7 @@ class SecurityConfig {
                         // Public content for Visitors.
                         .requestMatchers(HttpMethod.GET, "/api/gallery", "/api/texts", "/api/opening-hours")
                         .permitAll()
+                        .requestMatchers(HttpMethod.POST, "/api/contact-messages").permitAll()
                         .requestMatchers("/error").permitAll()
                         .anyRequest().authenticated())
                 .csrf(csrf -> csrf.csrfTokenRepository(csrfTokens)

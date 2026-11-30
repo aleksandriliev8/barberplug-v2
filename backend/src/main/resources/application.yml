@@ -50,6 +50,16 @@ barberplug:
     endpoint: ${STORAGE_ENDPOINT:http://localhost:4566}
     public-base-url: ${STORAGE_PUBLIC_BASE_URL:http://localhost:4566/barberplug-gallery}
     create-bucket: ${STORAGE_CREATE_BUCKET:true}
+  contact:
+    # Contact Messages are emailed through SES (ADR-0007). Defaults are for LocalStack, which
+    # accepts any address once it is "verified"; production sets SES_ENDPOINT empty (real SES),
+    # verified addresses, and SES_VERIFY_SENDER=false (Terraform verifies the domain).
+    # TODO-CONTENT: the shop's real inbox and the site's sender address.
+    to: ${CONTACT_TO:shop@barberplug.local}
+    from: ${CONTACT_FROM:no-reply@barberplug.local}
+    region: ${AWS_REGION:eu-central-1}
+    endpoint: ${SES_ENDPOINT:http://localhost:4566}
+    verify-sender: ${SES_VERIFY_SENDER:true}
   owner:
     # Only used to create the Owner on first start (ADR-0006).
     email: ${OWNER_EMAIL:}
