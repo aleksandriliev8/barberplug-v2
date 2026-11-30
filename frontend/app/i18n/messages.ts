@@ -26,6 +26,33 @@ type Messages = {
     followUs: string;
     rights: string;
   };
+  homeBlocks: {
+    galleryTitle: string;
+    seeGallery: string;
+    visitTitle: string;
+    seeLocation: string;
+    bookTitle: string;
+    bookBody: string;
+  };
+  location: { addressTitle: string; openInMaps: string };
+  contact: {
+    callUs: string;
+    formTitle: string;
+    name: string;
+    email: string;
+    phone: string;
+    optional: string;
+    message: string;
+    privacy: string;
+    send: string;
+    sending: string;
+    sentTitle: string;
+    sentBody: string;
+    sendAnother: string;
+    errors: Record<"required" | "invalid" | "too_long", string>;
+    tooMany: string;
+    failed: string;
+  };
   /** Default wording of the Learn More story (an Editable Text). Paragraphs are separated by a blank line. */
   story: { title: string; body: string };
   openingHours: {
@@ -110,6 +137,37 @@ const en: Messages = {
     counter: (position, total) => `${position} of ${total}`,
     altFallback: "Haircut by BarberPlug",
   },
+  homeBlocks: {
+    galleryTitle: "Recent work",
+    seeGallery: "See the gallery",
+    visitTitle: "Visit us",
+    seeLocation: "Directions and opening hours",
+    bookTitle: "Ready for a fresh cut?",
+    bookBody: "Pick a time that suits you and book online in a minute.",
+  },
+  location: { addressTitle: "Address", openInMaps: "Open in Google Maps" },
+  contact: {
+    callUs: "Prefer to talk? Call us:",
+    formTitle: "Send a message",
+    name: "Name",
+    email: "Email",
+    phone: "Phone",
+    optional: "optional",
+    message: "Message",
+    privacy: "We use your details only to reply to you.",
+    send: "Send message",
+    sending: "Sending…",
+    sentTitle: "Thank you!",
+    sentBody: "Your message has been sent. We will reply as soon as we can.",
+    sendAnother: "Send another message",
+    errors: {
+      required: "Please fill this in.",
+      invalid: "Please check this.",
+      too_long: "This is too long.",
+    },
+    tooMany: "Too many messages from your connection. Please try again later or call us.",
+    failed: "The message could not be sent. Please try again or call us.",
+  },
   story: {
     title: "Our story", // TODO-CONTENT
     body:
@@ -187,6 +245,37 @@ const bg: Messages = {
     next: "Следваща снимка",
     counter: (position, total) => `${position} от ${total}`,
     altFallback: "Подстригване в BarberPlug",
+  },
+  homeBlocks: {
+    galleryTitle: "Последна работа",
+    seeGallery: "Разгледай галерията",
+    visitTitle: "Посетете ни",
+    seeLocation: "Как да стигнете и работно време",
+    bookTitle: "Време за ново подстригване?",
+    bookBody: "Изберете удобен час и запазете онлайн за минута.",
+  },
+  location: { addressTitle: "Адрес", openInMaps: "Отвори в Google Maps" },
+  contact: {
+    callUs: "Предпочитате да говорим? Обадете се:",
+    formTitle: "Изпратете съобщение",
+    name: "Име",
+    email: "Имейл",
+    phone: "Телефон",
+    optional: "по желание",
+    message: "Съобщение",
+    privacy: "Използваме данните ви само за да ви отговорим.",
+    send: "Изпрати съобщението",
+    sending: "Изпращане…",
+    sentTitle: "Благодарим!",
+    sentBody: "Съобщението ви е изпратено. Ще отговорим възможно най-скоро.",
+    sendAnother: "Изпрати ново съобщение",
+    errors: {
+      required: "Моля, попълнете това поле.",
+      invalid: "Моля, проверете това поле.",
+      too_long: "Текстът е твърде дълъг.",
+    },
+    tooMany: "Твърде много съобщения от вашата връзка. Опитайте по-късно или ни се обадете.",
+    failed: "Съобщението не можа да се изпрати. Опитайте отново или ни се обадете.",
   },
   story: {
     title: "Нашата история", // TODO-CONTENT

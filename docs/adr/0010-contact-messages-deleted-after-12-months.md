@@ -1,0 +1,3 @@
+# Contact Messages are deleted after 12 months
+
+A Contact Message holds a Visitor's name, email and often a phone number, and the shop only needs it until the reply is sent; the email in the shop's inbox (ADR-0007) remains the working copy. So a nightly job deletes messages older than 12 months, and the Help form says the details are used only to reply. Keeping messages forever was rejected because it piles up personal data with no use, and a shorter period (for example 30 days) was rejected because the stored copy is also the safety net when an email fails, and the Owner may need to look one up later. Deleted messages cannot be recovered.
