@@ -23,6 +23,8 @@ cd frontend && npm install && npm run dev   # site on http://localhost:5173/bg
 
 Admin area: `http://localhost:5173/admin`, sign in with the values from `backend/.env`. The dev server proxies `/api` to the backend.
 
+To run the backend from its container image instead (the same image that runs on AWS): stop `spring-boot:run`, then `docker compose --profile app up -d --build`.
+
 Tests: `./mvnw verify` in `backend/`, `npm test` and `npm run typecheck` in `frontend/`. CI runs both on every push and pull request to `develop` and `main`.
 
 ## Docs

@@ -1,5 +1,6 @@
 # Local development environment.
-# Only the services the app depends on run here; backend and frontend run directly on the host.
+# By default only the services the app depends on run here; backend and frontend run directly on the host.
+# `docker compose --profile app up -d --build` also runs the backend from its container image.
 services:
   postgres:
     image: postgres:16-alpine
@@ -28,6 +29,33 @@ services:
       - "4566:4566"
     volumes:
       - localstack-data:/var/lib/localstack
+    healthcheck:
+      test: ["CMD-SHELL", "curl -sf http://localhost:4566/_localstack/health"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  # The backend's container image (the one that runs on ECS Fargate), opt-in with --profile app.
+  # Stop `mvnw spring-boot:run` first: both use port 8080.
+  backend:
+    profiles: [app]
+    build: ./backend
+    env_file:
+      - path: ./backend/.env
+        required: false
+    environment:
+      # Inside Compose, services reach each other by service name, not localhost.
+      DB_URL: jdbc:postgresql://postgres:5432/barberplug
+      STORAGE_ENDPOINT: http://localstack:4566
+      # The browser loads images, so this stays the host address.
+      STORAGE_PUBLIC_BASE_URL: http://localhost:4566/barberplug-gallery
+    ports:
+      - "8080:8080"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      localstack:
+        condition: service_healthy
 
 volumes:
   postgres-data:
