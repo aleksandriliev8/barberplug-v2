@@ -1,6 +1,6 @@
 /**
  * Shop facts that change about once a year live here and change with a deploy (ADR-0008).
- * Opening Hours are not here: the Owner edits them in the admin area (stage 5).
+ * Opening Hours are not here: the Owner edits them in the admin area.
  *
  * TODO-CONTENT: every value below is a placeholder until the shop's real details arrive.
  */
@@ -11,10 +11,6 @@ export const SHOP = {
   address: {
     bg: "ул. „Примерна“ 1, София", // TODO-CONTENT
     en: "1 Primerna St, Sofia", // TODO-CONTENT
-  },
-  hoursSummary: {
-    bg: "Пон–Съб 10:00–20:00", // TODO-CONTENT: replaced by Opening Hours in stage 5
-    en: "Mon–Sat 10:00–20:00", // TODO-CONTENT: replaced by Opening Hours in stage 5
   },
   socials: [
     { name: "Instagram", url: "https://www.instagram.com/" }, // TODO-CONTENT

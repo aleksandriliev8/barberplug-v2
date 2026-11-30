@@ -1,4 +1,4 @@
-import { ExternalLink, Images, KeyRound, LogOut, Type } from "lucide-react";
+import { Clock, ExternalLink, Images, KeyRound, LogOut, Type } from "lucide-react";
 import { useState } from "react";
 import { NavLink, Outlet, redirect, useNavigate } from "react-router";
 
@@ -37,6 +37,7 @@ export function meta() {
 const LINKS = [
   { to: "/admin/gallery", label: ADMIN.nav.gallery, Icon: Images },
   { to: "/admin/texts", label: ADMIN.nav.texts, Icon: Type },
+  { to: "/admin/hours", label: ADMIN.nav.hours, Icon: Clock },
   { to: "/admin/password", label: ADMIN.nav.password, Icon: KeyRound },
 ];
 
